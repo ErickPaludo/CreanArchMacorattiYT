@@ -9,10 +9,8 @@ namespace Web.Domain.Entidades
 {
     public class ContaUser : Base
     {
-        public Guid IdUsuario { get; set; }
-        public User? User { get; set; }
-        public Guid IdConta { get; set; }
-        public Conta? Conta { get; set; }
+        public string IdUsuario { get; set; }
+        public string IdConta { get; set; }
         public AcessosConta Acesso { get; set; }
     }
 }

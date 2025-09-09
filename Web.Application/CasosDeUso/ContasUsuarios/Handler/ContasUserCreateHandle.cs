@@ -26,8 +26,8 @@ namespace Web.Application.CasosDeUso.ContasUsuarios.Handler
         {
             var contaUser = _mapper.Map<ContaUser>(request);
 
-            if (await _unitOfWork.repositoryUser.GetById(x => x.Id == contaUser.IdUsuario && x.Status == Situacao.Ativo) == null 
-                || await _unitOfWork.repositoryConta.GetById(x => x.Id == contaUser.IdConta && x.Status == Situacao.Ativo) is null)
+            if (await _unitOfWork.repositoryUser.GetById(x => x.Id.Equals(contaUser.IdUsuario) && x.Status == Situacao.Ativo) == null 
+                || await _unitOfWork.repositoryConta.GetById(x => x.Id.Equals(contaUser.IdConta) && x.Status == Situacao.Ativo) is null)
                 return null;
 
             _unitOfWork.repositoryContaUsuario.Create(contaUser);

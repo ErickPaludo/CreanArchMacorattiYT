@@ -8,7 +8,7 @@ namespace Web.Domain.Entidades.Padrão
 {
     public abstract class Base
     {
-        public Guid Id { get; set; }
+        public string Id { get; set; }
         public Situacao Status { get; set; }
     }
 }

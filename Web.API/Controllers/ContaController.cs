@@ -20,7 +20,7 @@ namespace Web.API.Controllers
             _mediator = mediator;
             _unityOfWork = unityOfWork;
         }
-        [HttpPost]
+        [HttpPost("criar-conta")]
         public async Task<IActionResult> CreateConta(ContaCreateRequest conta)
         {
            var contaGerada = await _mediator.Send(conta);
@@ -38,7 +38,7 @@ namespace Web.API.Controllers
            var contaGerada = await _unityOfWork.repositoryContasUsuarioView.GetAll();
             return Ok(contaGerada);
         }
-        [HttpGet("retorna-todas_contas")]
+        [HttpGet("retorna-todas-contas")]
         public async Task<IActionResult> RetornaTodasContas()
         {
             var contaGerada = await _mediator.Send(new ContaGetAllRequest());

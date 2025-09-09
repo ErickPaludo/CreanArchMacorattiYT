@@ -15,13 +15,13 @@ namespace Web.API.Controllers
         {
             _mediator = mediator;
         }
-        [HttpPost]
+        [HttpPost("cria-usuario")]
         public async Task<IActionResult> Createuser(UserCreateRequest user)
         {
             await _mediator.Send(user);
             return Ok("User Created");
         }
-        [HttpGet]
+        [HttpGet("retorna-todos-usuarios")]
         public async Task<IActionResult> GetAllUser()
         {
            var users = await _mediator.Send(new UserGetRequest());

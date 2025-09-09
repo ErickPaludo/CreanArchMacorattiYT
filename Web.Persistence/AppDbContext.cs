@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -8,12 +9,11 @@ using Web.Domain.Entidades;
 
 namespace Web.Persistence
 {
-    public class AppDbContext : DbContext
+    public class AppDbContext : IdentityDbContext<AplicationUser>
     {
         public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
         {
         }
-        public DbSet<User> Users { get; set; }
         public DbSet<Conta> Contas { get; set; }
         public DbSet<ContaUser> ContasUsuarios { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -21,13 +21,13 @@ namespace Web.Persistence
             base.OnModelCreating(modelBuilder);
 
             modelBuilder.Entity<ContaUser>()
-                .HasOne(cu => cu.User)
+                .HasOne<AplicationUser>()
                 .WithMany() // se você não quiser a Collection em Conta
                 .HasForeignKey(cu => cu.IdUsuario)
                 .OnDelete(DeleteBehavior.Cascade);
 
             modelBuilder.Entity<ContaUser>()
-              .HasOne(cu => cu.Conta)
+               .HasOne<AplicationUser>()
               .WithMany() // se você não quiser a Collection em Conta
               .HasForeignKey(cu => cu.IdConta)
               .OnDelete(DeleteBehavior.Cascade);
